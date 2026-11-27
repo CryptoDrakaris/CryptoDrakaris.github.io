@@ -10,7 +10,8 @@
     "fetch": "node scripts/fetch-collection.mjs",
     "derive": "node scripts/derive-images.mjs && node scripts/brand-images.mjs",
     "archive": "node scripts/archive-collection.mjs",
-    "test": "node --test \"scripts/test/*.test.mjs\""
+    "test": "node --test \"scripts/test/*.test.mjs\"",
+    "build:cloudflare": "npm test && SITE=https://nft.drakaris.download astro build && rm -rf dist/abay && node scripts/check-dist-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -36,6 +37,7 @@
     "axe-core": "^4.13.0",
     "jsdom": "^30.1.1",
     "sharp": "^0.35.4",
-    "viem": "^2.56.5"
+    "viem": "^2.56.5",
+    "wrangler": "4.168.0"
   }
 }

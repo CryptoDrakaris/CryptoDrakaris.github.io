@@ -1,0 +1,19 @@
+// Cloudflare Workers: a static site, no Worker script. Workers Builds runs
+// `npm run build:cloudflare`, then `npx wrangler deploy` uploads dist/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drakaris-nft",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    // src/pages/404.astro, with a 404 status
+    "not_found_handling": "404-page",
+    // Astro builds with trailingSlash: 'always' (/en/ -> en/index.html)
+    "html_handling": "force-trailing-slash"
+  },
+  // the deploy creates the DNS record and the certificate for this name itself
+  "routes": [{ "pattern": "nft.drakaris.download", "custom_domain": true }],
+  // one public address only: no copy on *.workers.dev
+  "workers_dev": false,
+  "preview_urls": false
+}

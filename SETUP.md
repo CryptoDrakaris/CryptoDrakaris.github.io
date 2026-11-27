@@ -1,6 +1,6 @@
 # Как поднять проект на компьютере
 
-Сайт: https://cryptodrakaris.github.io/
+Сайт: https://nft.drakaris.download/
 Репозиторий: https://github.com/CryptoDrakaris/CryptoDrakaris.github.io
 
 Компьютеры – Mac. На каждом – своя рабочая копия `~/Projects/drakaris-site`, между ними проект переносится через GitHub (`git pull` / `git push`).
